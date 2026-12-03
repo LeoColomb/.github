@@ -4,7 +4,7 @@
 name: Auto-merge
 
 on:
-  pull_request_target:
+  pull_request:
   workflow_call:
 
 permissions:
@@ -15,7 +15,7 @@ jobs:
   dependabot:
     name: Dependabot
     runs-on: ubuntu-latest
-    if: ${{ github.actor == 'dependabot[bot]' }}
+    if: ${{ github.actor == 'dependabot[bot]' && github.event.pull_request.user.login == 'dependabot[bot]' }}
     steps:
       - name: Fetch metadata
         id: dependabot-metadata
@@ -37,7 +37,7 @@ jobs:
   renovate:
     name: Renovate
     runs-on: ubuntu-latest
-    if: ${{ github.actor == 'renovate[bot]' }}
+    if: ${{ github.actor == 'renovate[bot]' && github.event.pull_request.user.login == 'renovate[bot]' }}
     steps:
       - name: Approve pull request
         run: gh pr review --approve "$PR_URL"
